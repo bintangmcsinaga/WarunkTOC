@@ -53,7 +53,7 @@ export function AdminLayout({
           <TocLogo size="sm" />
           <div>
             <div className="font-bold text-sm text-[#29251F] leading-tight">Warung TOC</div>
-            <div className="text-[11px] text-[#817B72]">Admin CMS &middot; by bintang ganteng</div>
+            <div className="text-[11px] text-[#817B72]">Admin CMS &middot; by Dev TOC</div>
           </div>
         </Link>
         <button
@@ -73,10 +73,9 @@ export function AdminLayout({
             to={to}
             onClick={() => setSidebarOpen(false)}
             className={({ isActive }) =>
-              `flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
-                isActive
-                  ? 'bg-[#8B3A2B] text-white'
-                  : 'text-[#57514A] hover:bg-[#F7F4ED] hover:text-[#29251F]'
+              `flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${isActive
+                ? 'bg-[#8B3A2B] text-white'
+                : 'text-[#57514A] hover:bg-[#F7F4ED] hover:text-[#29251F]'
               }`
             }
           >

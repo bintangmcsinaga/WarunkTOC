@@ -48,11 +48,10 @@ export function CustomerLayout({ children, hideMobileCartBar = false }: Customer
           <nav className="flex items-center gap-2 sm:gap-3">
             <Link
               to="/order-status"
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                location.pathname.startsWith('/order-status')
+              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${location.pathname.startsWith('/order-status')
                   ? 'bg-[#F7F4ED] text-[#8B3A2B]'
                   : 'text-[#57514A] hover:text-[#29251F] hover:bg-[#F7F4ED]'
-              }`}
+                }`}
             >
               <ClipboardList className="h-4 w-4" />
               <span className="hidden sm:inline">Cek Pesanan</span>
@@ -100,7 +99,7 @@ export function CustomerLayout({ children, hideMobileCartBar = false }: Customer
                   <div className="font-bold text-base text-[#29251F] leading-tight">
                     {settings?.storeName || 'Warung TOC'}
                   </div>
-                  <div className="text-[11px] font-medium text-[#8B3A2B]">by bintang ganteng</div>
+                  <div className="text-[11px] font-medium text-[#8B3A2B]">by Dev TOC</div>
                 </div>
               </div>
               <p className="text-[#817B72] leading-relaxed">
@@ -143,7 +142,7 @@ export function CustomerLayout({ children, hideMobileCartBar = false }: Customer
           <div className="mt-6 pt-5 border-t border-[#EFEAE0] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#817B72]">
             <span>
               &copy; {new Date().getFullYear()} {settings?.storeName || 'Warung TOC'} &middot;{' '}
-              <span className="font-semibold text-[#57514A]">by bintang ganteng</span>
+              <span className="font-semibold text-[#57514A]">by Dev TOC</span>
             </span>
             <span>{settings?.contactInfo || 'Pembayaran & pengambilan langsung di konter warung'}</span>
           </div>

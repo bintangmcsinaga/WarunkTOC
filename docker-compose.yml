@@ -24,7 +24,7 @@ services:
       start_period: 15s
 
   # ─────────────── Frontend (serve + React) ───────────────
-  # Cloudflare Tunnel → port 3002 (atau warungtoc_frontend:80 di frontend_net)
+  # Cloudflare Tunnel → port 3002
   frontend:
     image: bintangsinaga/warungtoc-frontend:latest
     container_name: warungtoc_frontend
@@ -48,8 +48,8 @@ volumes:
 networks:
   backend_net:
     external: true
-    name: backend_net
+    name: operasi-gudang_backend_net
 
   frontend_net:
     external: true
-    name: frontend_net
+    name: operasi-gudang_frontend_net

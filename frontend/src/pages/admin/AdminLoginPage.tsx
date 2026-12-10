@@ -96,7 +96,7 @@ export function AdminLoginPage() {
         <Link to="/" className="text-xs font-medium text-[#817B72] hover:text-[#29251F]">
           &larr; Kembali ke Halaman Pelanggan
         </Link>
-        <span className="text-[11px] text-[#9A9389]">Warung TOC &middot; by bintang ganteng</span>
+        <span className="text-[11px] text-[#9A9389]">Warung TOC &middot; by Dev TOC</span>
       </div>
     </div>
   );
