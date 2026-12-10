@@ -1,0 +1,55 @@
+services:
+  # ─────────────── Backend (Node.js) ───────────────
+  backend:
+    image: bintangsinaga/warungtoc-backend:latest
+    container_name: warungtoc_backend
+    restart: unless-stopped
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./backend/.env
+    ports:
+      - "127.0.0.1:5002:5002"
+    volumes:
+      - warungtoc_uploads:/app/uploads
+    networks:
+      - backend_net
+      - frontend_net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5002/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # ─────────────── Frontend (serve + React) ───────────────
+  # Cloudflare Tunnel → port 3002 (atau warungtoc_frontend:80 di frontend_net)
+  frontend:
+    image: bintangsinaga/warungtoc-frontend:latest
+    container_name: warungtoc_frontend
+    restart: unless-stopped
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    env_file:
+      - ./frontend/.env
+    ports:
+      - "3002:80"
+    networks:
+      - frontend_net
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  warungtoc_uploads:
+
+networks:
+  backend_net:
+    external: true
+    name: backend_net
+
+  frontend_net:
+    external: true
+    name: frontend_net
