@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#8B3A2B"/>
+  <rect x="4" y="4" width="56" height="56" rx="10" stroke="#E7B85B" stroke-width="1.75" stroke-opacity="0.85"/>
+  <!-- Rising steam lines -->
+  <path d="M24 19C24 16.5 26 15.5 26 13.5" stroke="#E7B85B" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32 18C32 15 34 14 34 11.5" stroke="#E7B85B" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M40 19C40 16.5 42 15.5 42 13.5" stroke="#E7B85B" stroke-width="2" stroke-linecap="round"/>
+  <!-- Bold TOC monogram -->
+  <text x="32" y="40" text-anchor="middle" fill="#F7F4ED" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-weight="800" font-size="21" letter-spacing="1">TOC</text>
+  <!-- Warm bowl / underline accent -->
+  <path d="M16 46C21 51.5 43 51.5 48 46" stroke="#E7B85B" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M23 52.5H41" stroke="#F7F4ED" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.7"/>
+</svg>
