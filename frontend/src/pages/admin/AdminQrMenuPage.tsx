@@ -221,7 +221,7 @@ export function AdminQrMenuPage() {
                   </div>
                 )}
                 <div className="pt-1.5 text-[11px] font-semibold text-[#8B3A2B]">
-                  Warung TOC &middot; by bintang ganteng
+                  {store?.storeName || 'Warung TOC'}
                 </div>
               </div>
             </div>
