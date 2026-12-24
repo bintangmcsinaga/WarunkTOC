@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { RefreshCw, AlertTriangle } from 'lucide-react';
+import { RefreshCw, AlertTriangle, QrCode } from 'lucide-react';
 import { adminApi } from '../../api/client';
 import type { DashboardData } from '../../types';
 import { formatDateTimeWIB, formatRupiah } from '../../utils/format';
@@ -32,15 +32,24 @@ export function AdminDashboardPage() {
       title="Dashboard Operasional"
       subtitle="Ringkasan pesanan harian dan kondisi stok Warung TOC"
       actions={
-        <button
-          type="button"
-          onClick={loadDashboard}
-          disabled={loading}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[#D8D0C1] bg-white px-3 py-1.5 text-sm font-medium text-[#29251F] hover:bg-[#F7F4ED]"
-        >
-          <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
-          Segarkan
-        </button>
+        <div className="flex items-center gap-2">
+          <Link
+            to="/admin/qr-menu"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#8B3A2B] hover:bg-[#702D21] text-white px-3 py-1.5 text-sm font-semibold transition-colors"
+          >
+            <QrCode className="h-4 w-4" />
+            <span className="hidden sm:inline">QR Menu</span>
+          </Link>
+          <button
+            type="button"
+            onClick={loadDashboard}
+            disabled={loading}
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#D8D0C1] bg-white px-3 py-1.5 text-sm font-medium text-[#29251F] hover:bg-[#F7F4ED]"
+          >
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+            Segarkan
+          </button>
+        </div>
       }
     >
       {error && (

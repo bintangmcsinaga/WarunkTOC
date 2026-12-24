@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Clock, MapPin, Search, X } from 'lucide-react';
 import { publicApi } from '../../api/client';
 import type { Category, Product, StoreSettings } from '../../types';
@@ -7,14 +8,31 @@ import { CustomerLayout } from '../../components/customer/CustomerLayout';
 import { ProductCard } from '../../components/customer/ProductCard';
 
 export function HomePage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [settings, setSettings] = useState<StoreSettings | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string>('');
+  const [selectedCategory, setSelectedCategory] = useState<string>(
+    () => searchParams.get('category') || ''
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const { syncWithProducts } = useCart();
+
+  useEffect(() => {
+    const paramCat = searchParams.get('category') || '';
+    setSelectedCategory(paramCat);
+  }, [searchParams]);
+
+  const handleSelectCategory = (catId: string) => {
+    setSelectedCategory(catId);
+    if (catId) {
+      setSearchParams({ category: catId }, { replace: true });
+    } else {
+      setSearchParams({}, { replace: true });
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -102,7 +120,7 @@ export function HomePage() {
           <div className="flex items-center gap-2 overflow-x-auto pb-1">
             <button
               type="button"
-              onClick={() => setSelectedCategory('')}
+              onClick={() => handleSelectCategory('')}
               className={`shrink-0 rounded-md px-3.5 py-2 text-sm font-semibold border transition-colors ${
                 selectedCategory === ''
                   ? 'bg-[#8B3A2B] text-white border-[#8B3A2B]'
@@ -115,7 +133,7 @@ export function HomePage() {
               <button
                 key={cat.id}
                 type="button"
-                onClick={() => setSelectedCategory(cat.id)}
+                onClick={() => handleSelectCategory(cat.id)}
                 className={`shrink-0 rounded-md px-3.5 py-2 text-sm font-semibold border transition-colors ${
                   selectedCategory === cat.id
                     ? 'bg-[#8B3A2B] text-white border-[#8B3A2B]'
@@ -188,7 +206,7 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={() => {
-                  setSelectedCategory('');
+                  handleSelectCategory('');
                   setSearchQuery('');
                 }}
                 className="mt-4 rounded-md border border-[#D8D0C1] bg-[#FAF8F3] px-4 py-2 text-sm font-medium text-[#29251F] hover:bg-[#EFEAE0]"

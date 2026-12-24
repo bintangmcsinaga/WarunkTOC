@@ -6,6 +6,7 @@ import type { PublicOrder } from '../../types';
 import { formatDateTimeWIB, formatRupiah } from '../../utils/format';
 import { CustomerLayout } from '../../components/customer/CustomerLayout';
 import { OrderStatusBadge } from '../../components/common/OrderStatusBadge';
+import { QrCodeBox } from '../../components/common/QrCodeBox';
 
 export function OrderConfirmationPage() {
   const { orderNumber } = useParams<{ orderNumber: string }>();
@@ -40,6 +41,10 @@ export function OrderConfirmationPage() {
       setTimeout(() => setCopied(false), 2000);
     });
   };
+
+  const orderStatusUrl = order
+    ? `${typeof window !== 'undefined' ? window.location.origin : ''}/order-status/${encodeURIComponent(order.orderNumber)}`
+    : '';
 
   return (
     <CustomerLayout hideMobileCartBar>
@@ -143,6 +148,15 @@ export function OrderConfirmationPage() {
                   </span>
                 </div>
               </div>
+
+              {/* Order Access QR Code */}
+              <QrCodeBox
+                value={orderStatusUrl}
+                size={180}
+                filename={`qr-pesanan-${order.orderNumber}.png`}
+                title="QR Code Akses Pesanan Anda"
+                subtitle="Scan atau simpan QR ini untuk memantau perkembangan pesanan Anda kapan saja tanpa perlu mengetik nomor pesanan."
+              />
 
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
                 <Link
