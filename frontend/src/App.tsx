@@ -18,6 +18,7 @@ import { AdminCategoriesPage } from './pages/admin/AdminCategoriesPage';
 import { AdminStockPage } from './pages/admin/AdminStockPage';
 import { AdminStockHistoryPage } from './pages/admin/AdminStockHistoryPage';
 import { AdminOrdersPage } from './pages/admin/AdminOrdersPage';
+import { AdminQrMenuPage } from './pages/admin/AdminQrMenuPage';
 import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
 
 function ProtectedAdminRoute({ children }: { children: React.ReactNode }) {
@@ -102,6 +103,14 @@ export default function App() {
                 element={
                   <ProtectedAdminRoute>
                     <AdminOrdersPage />
+                  </ProtectedAdminRoute>
+                }
+              />
+              <Route
+                path="/admin/qr-menu"
+                element={
+                  <ProtectedAdminRoute>
+                    <AdminQrMenuPage />
                   </ProtectedAdminRoute>
                 }
               />

@@ -7,6 +7,7 @@ import {
   Boxes,
   History,
   ReceiptText,
+  QrCode,
   Settings,
   LogOut,
   Menu,
@@ -23,6 +24,7 @@ const NAV_ITEMS = [
   { to: '/admin/categories', label: 'Kategori', icon: Tags },
   { to: '/admin/stock', label: 'Kelola Stok', icon: Boxes },
   { to: '/admin/stock-history', label: 'Riwayat Stok', icon: History },
+  { to: '/admin/qr-menu', label: 'QR Menu', icon: QrCode },
   { to: '/admin/settings', label: 'Pengaturan', icon: Settings },
 ];
 
@@ -119,7 +121,7 @@ export function AdminLayout({
   return (
     <div className="min-h-screen bg-[#F7F4ED] text-[#29251F] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-60 shrink-0 bg-white border-r border-[#E5DFD3] sticky top-0 h-screen">
+      <aside className="hidden lg:block w-60 shrink-0 bg-white border-r border-[#E5DFD3] sticky top-0 h-screen print:hidden">
         {navContent}
       </aside>
 
@@ -139,7 +141,7 @@ export function AdminLayout({
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-20 bg-white border-b border-[#E5DFD3] px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-20 bg-white border-b border-[#E5DFD3] px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 print:hidden">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"

@@ -38,3 +38,15 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  #printable-qr-poster {
+    margin: 0 auto;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
