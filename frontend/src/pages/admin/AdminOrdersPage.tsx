@@ -7,6 +7,7 @@ import { useToast } from '../../context/ToastContext';
 import { AdminLayout } from '../../components/admin/AdminLayout';
 import { OrderStatusBadge } from '../../components/common/OrderStatusBadge';
 import { ConfirmModal } from '../../components/common/ConfirmModal';
+import { QrCodeBox } from '../../components/common/QrCodeBox';
 
 const STATUS_OPTIONS: Array<{ value: OrderStatus; label: string }> = [
   { value: 'pending', label: 'Menunggu Konfirmasi' },
@@ -397,6 +398,16 @@ export function AdminOrdersPage() {
                     </div>
                   </div>
                 </div>
+
+                {/* Customer Order QR Code */}
+                <QrCodeBox
+                  value={`${typeof window !== 'undefined' ? window.location.origin : ''}/order-status/${encodeURIComponent(detailOrder.orderNumber)}`}
+                  size={148}
+                  filename={`qr-pesanan-${detailOrder.orderNumber}.png`}
+                  title="QR Akses Status Pesanan (Untuk Pelanggan)"
+                  subtitle="Tunjukkan atau bagikan QR ini agar pelanggan dapat langsung memantau status pesanan yang sedang dibuat."
+                  compact
+                />
 
                 {/* Telegram Notification Status */}
                 <div className="border border-[#E5DFD3] rounded-md p-4 space-y-2.5">

@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { RefreshCw, Search } from 'lucide-react';
+import { RefreshCw, Search, QrCode } from 'lucide-react';
 import { publicApi } from '../../api/client';
 import type { OrderStatus, PublicOrder } from '../../types';
 import { formatDateTimeWIB, formatRupiah } from '../../utils/format';
 import { CustomerLayout } from '../../components/customer/CustomerLayout';
 import { OrderStatusBadge } from '../../components/common/OrderStatusBadge';
+import { QrCodeBox } from '../../components/common/QrCodeBox';
 
 const STEPS: Array<{ key: OrderStatus; label: string }> = [
   { key: 'pending', label: 'Menunggu' },
@@ -21,6 +22,7 @@ export function OrderStatusPage() {
   const [order, setOrder] = useState<PublicOrder | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [showQr, setShowQr] = useState(false);
 
   const fetchOrder = async (code: string) => {
     const cleaned = code.trim().replace(/^#/, '').toUpperCase();
@@ -55,6 +57,10 @@ export function OrderStatusPage() {
   const currentStepIndex = order
     ? STEPS.findIndex((s) => s.key === order.status)
     : -1;
+
+  const orderStatusUrl = order
+    ? `${typeof window !== 'undefined' ? window.location.origin : ''}/order-status/${encodeURIComponent(order.orderNumber)}`
+    : '';
 
   return (
     <CustomerLayout>
@@ -182,6 +188,31 @@ export function OrderStatusPage() {
                     {formatRupiah(order.totalPrice)}
                   </span>
                 </div>
+              </div>
+
+              {/* Order QR Toggle / Box */}
+              <div className="pt-3 border-t border-[#EFEAE0]">
+                <button
+                  type="button"
+                  onClick={() => setShowQr((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B3A2B] hover:underline"
+                >
+                  <QrCode className="h-4 w-4" />
+                  {showQr ? 'Sembunyikan QR Code Pesanan' : 'Tampilkan QR Code Pesanan'}
+                </button>
+
+                {showQr && (
+                  <div className="mt-3">
+                    <QrCodeBox
+                      value={orderStatusUrl}
+                      size={168}
+                      filename={`qr-pesanan-${order.orderNumber}.png`}
+                      title={`QR Pesanan #${order.orderNumber}`}
+                      subtitle="Scan QR ini untuk langsung membuka status pesanan."
+                      compact
+                    />
+                  </div>
+                )}
               </div>
             </div>
           </div>
